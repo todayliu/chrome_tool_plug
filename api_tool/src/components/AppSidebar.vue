@@ -1,22 +1,16 @@
 <script setup lang="ts">
-import type { NavItem } from '../types/nav'
+import { NAV_ITEMS, type NavKey } from '../types/nav'
 
 const logoUrl = '/icons/icon48.png'
 
-const items: NavItem[] = [
-  {
-    key: 'api',
-    to: '/api',
-    label: 'API 请求',
-    description: '发送与调试接口',
-  },
-  {
-    key: 'json',
-    to: '/json',
-    label: 'JSON 格式化',
-    description: '美化与压缩 JSON',
-  },
-]
+const iconPaths: Record<NavKey, string> = {
+  api: 'M4 7h6M14 7h6M7 4v6M17 4v6M4 17h6M14 17h6M7 14v6M17 14v6',
+  json: 'M8 6H5.5A1.5 1.5 0 0 0 4 7.5v9A1.5 1.5 0 0 0 5.5 18H8M16 6h2.5A1.5 1.5 0 0 1 20 7.5v9a1.5 1.5 0 0 1-1.5 1.5H16M9.5 12h5',
+  base64: 'M4 8h4M4 12h6M4 16h3M12 7.5h8v9h-8z',
+  url: 'M10 14a5 5 0 0 1 0-7l1.5-1.5a5 5 0 0 1 7 7L17 14M14 10a5 5 0 0 1 0 7L12.5 18.5a5 5 0 0 1-7-7L7 10',
+  timestamp: 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
+  jwt: 'M12 3l7 4v5c0 4.5-3 8.2-7 9.5C8 20.2 5 16.5 5 12V7l7-4z',
+}
 </script>
 
 <template>
@@ -31,27 +25,20 @@ const items: NavItem[] = [
 
     <nav class="nav" aria-label="功能导航">
       <RouterLink
-        v-for="item in items"
+        v-for="item in NAV_ITEMS"
         :key="item.key"
         :to="item.to"
         class="nav-item"
         active-class="active"
       >
         <span class="nav-icon" aria-hidden="true">
-          <svg v-if="item.key === 'api'" viewBox="0 0 24 24" fill="none">
+          <svg viewBox="0 0 24 24" fill="none">
             <path
-              d="M4 7h6M14 7h6M7 4v6M17 4v6M4 17h6M14 17h6M7 14v6M17 14v6"
+              :d="iconPaths[item.key]"
               stroke="currentColor"
               stroke-width="1.8"
               stroke-linecap="round"
-            />
-          </svg>
-          <svg v-else viewBox="0 0 24 24" fill="none">
-            <path
-              d="M8 6H5.5A1.5 1.5 0 0 0 4 7.5v9A1.5 1.5 0 0 0 5.5 18H8M16 6h2.5A1.5 1.5 0 0 1 20 7.5v9a1.5 1.5 0 0 1-1.5 1.5H16M9.5 12h5"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
+              stroke-linejoin="round"
             />
           </svg>
         </span>
@@ -81,6 +68,7 @@ const items: NavItem[] = [
   align-items: center;
   gap: 10px;
   padding: 4px 8px 18px;
+  flex-shrink: 0;
 }
 
 .brand-logo {
@@ -114,6 +102,9 @@ const items: NavItem[] = [
   display: flex;
   flex-direction: column;
   gap: 4px;
+  overflow-y: auto;
+  min-height: 0;
+  padding-bottom: 8px;
 }
 
 .nav-item {
