@@ -1,3 +1,15 @@
+:root {
+  --text: #4b5563;
+  --text-strong: #111827;
+  --text-muted: #9ca3af;
+  --bg: #ffffff;
+  --sidebar-bg: #fafafa;
+  --border: #eceff3;
+  --nav-hover: #f3f4f6;
+  --nav-active-bg: color-mix(in srgb, #ff6c37 12%, #ffffff);
+  --accent: #ff6c37;
+}
+
 *,
 *::before,
 *::after {
@@ -13,12 +25,31 @@ body,
 }
 
 body {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  color: #1f2328;
-  background: #fff;
+  font-family:
+    'SF Pro Text',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
 }
 
 .app {
+  display: flex;
   width: 100%;
   height: 100%;
+  overflow: hidden;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: var(--bg);
 }

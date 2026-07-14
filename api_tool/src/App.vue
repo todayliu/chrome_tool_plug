@@ -1,5 +1,12 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import AppSidebar from './components/AppSidebar.vue'
+</script>
 
 <template>
-  <div class="app"></div>
+  <div class="app">
+    <AppSidebar />
+    <main class="main">
+      <RouterView />
+    </main>
+  </div>
 </template>
