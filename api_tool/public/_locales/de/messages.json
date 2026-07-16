@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "DevKit",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Entwickler-Toolkit im Seitenbereich: API-Debug, JSON, Codecs und mehr",
+    "description": "Extension description"
+  },
+  "extActionTitle": {
+    "message": "DevKit öffnen",
+    "description": "Browser action tooltip"
+  }
+}

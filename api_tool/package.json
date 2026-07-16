@@ -1,7 +1,7 @@
 {
-  "name": "api-tool",
+  "name": "devkit",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,10 +9,11 @@
     "typecheck": "vue-tsc -b --pretty",
     "preview": "vite preview"
   },
-  "description": "Chrome side panel API request tool",
+  "description": "Chrome side panel developer toolkit",
   "dependencies": {
     "json5": "^2.2.3",
     "vue": "^3.5.39",
+    "vue-i18n": "^11.4.6",
     "vue-router": "^5.1.0"
   },
   "devDependencies": {

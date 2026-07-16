@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "DevKit",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "사이드 패널 개발자 툴킷: API 디버그, JSON, 코덱 등",
+    "description": "Extension description"
+  },
+  "extActionTitle": {
+    "message": "DevKit 열기",
+    "description": "Browser action tooltip"
+  }
+}

@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { compressJson, formatJson, tryParseJson } from './utils/json'
+
+const { t } = useI18n()
 
 const source = ref('')
 const indent = ref(2)
@@ -10,7 +13,6 @@ const charCount = computed(() => source.value.length)
 const lineCount = computed(() => (source.value ? source.value.split(/\r\n|\r|\n/).length : 0))
 
 function showFeedback(type: 'ok' | 'error', text: string) {
-  // 提示常驻，直到下一次操作（格式化/压缩/复制/清空）再覆盖或清除
   feedback.value = { type, text }
 }
 
@@ -22,9 +24,9 @@ function runFormat() {
   }
   try {
     source.value = formatJson(source.value.trim(), indent.value)
-    showFeedback('ok', '已格式化')
+    showFeedback('ok', t('json.formatted'))
   } catch (error) {
-    showFeedback('error', error instanceof Error ? error.message : '格式化失败')
+    showFeedback('error', error instanceof Error ? error.message : t('json.formatFailed'))
   }
 }
 
@@ -36,9 +38,9 @@ function runCompress() {
   }
   try {
     source.value = compressJson(source.value.trim())
-    showFeedback('ok', '已压缩')
+    showFeedback('ok', t('json.compressed'))
   } catch (error) {
-    showFeedback('error', error instanceof Error ? error.message : '压缩失败')
+    showFeedback('error', error instanceof Error ? error.message : t('json.compressFailed'))
   }
 }
 
@@ -49,14 +51,14 @@ function clearAll() {
 
 async function copyResult() {
   if (!source.value.trim()) {
-    showFeedback('error', '没有可复制的内容')
+    showFeedback('error', t('common.nothingToCopy'))
     return
   }
   try {
     await navigator.clipboard.writeText(source.value)
-    showFeedback('ok', '已复制到剪贴板')
+    showFeedback('ok', t('common.copied'))
   } catch {
-    showFeedback('error', '复制失败，请手动选择复制')
+    showFeedback('error', t('common.copyFailed'))
   }
 }
 </script>
@@ -65,21 +67,21 @@ async function copyResult() {
   <section class="json-panel">
     <header class="toolbar">
       <div class="toolbar-left">
-        <h1 class="title">JSON 格式化</h1>
-        <p class="subtitle">粘贴 JSON，一键美化或压缩</p>
+        <h1 class="title">{{ t('json.title') }}</h1>
+        <p class="subtitle">{{ t('json.subtitle') }}</p>
       </div>
       <div class="toolbar-right">
         <label class="indent">
-          <span>缩进</span>
+          <span>{{ t('json.indent') }}</span>
           <select v-model.number="indent">
-            <option :value="2">2 空格</option>
-            <option :value="4">4 空格</option>
+            <option :value="2">{{ t('json.space2') }}</option>
+            <option :value="4">{{ t('json.space4') }}</option>
           </select>
         </label>
-        <button type="button" class="btn primary" @click="runFormat">格式化</button>
-        <button type="button" class="btn" @click="runCompress">压缩</button>
-        <button type="button" class="btn" @click="copyResult">复制</button>
-        <button type="button" class="btn ghost" @click="clearAll">清空</button>
+        <button type="button" class="btn primary" @click="runFormat">{{ t('json.format') }}</button>
+        <button type="button" class="btn" @click="runCompress">{{ t('json.compress') }}</button>
+        <button type="button" class="btn" @click="copyResult">{{ t('common.copy') }}</button>
+        <button type="button" class="btn ghost" @click="clearAll">{{ t('common.clear') }}</button>
       </div>
     </header>
 
@@ -88,12 +90,12 @@ async function copyResult() {
         v-model="source"
         class="editor"
         spellcheck="false"
-        placeholder='支持标准 JSON，也支持 key 不带引号：&#10;{name:"张三",age:18}'
+        :placeholder="t('json.placeholder')"
       />
     </div>
 
     <footer class="status">
-      <span class="meta">{{ lineCount }} 行 · {{ charCount }} 字符</span>
+      <span class="meta">{{ t('json.linesChars', { lines: lineCount, chars: charCount }) }}</span>
       <span
         v-if="feedback"
         class="toast"
@@ -109,8 +111,10 @@ async function copyResult() {
 .json-panel {
   display: flex;
   flex-direction: column;
+  flex: 1;
   height: 100%;
   min-height: 0;
+  overflow: hidden;
 }
 
 .toolbar {

@@ -6,7 +6,9 @@ import AppSidebar from './components/AppSidebar.vue'
   <div class="app">
     <AppSidebar />
     <main class="main">
-      <RouterView />
+      <div class="main-view">
+        <RouterView />
+      </div>
     </main>
   </div>
 </template>

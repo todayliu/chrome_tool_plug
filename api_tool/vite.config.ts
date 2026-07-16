@@ -18,10 +18,15 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
+    // 允许 chrome-extension:// 页面在开发态拉取 Vite 模块
+    cors: {
+      origin: [/chrome-extension:\/\//, /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/],
+    },
     hmr: {
       port: 5173,
     },
   },
+
   build: {
     outDir: 'dist',
     emptyOutDir: true,

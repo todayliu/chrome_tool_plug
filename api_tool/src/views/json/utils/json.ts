@@ -1,4 +1,5 @@
 import JSON5 from 'json5'
+import { i18n } from '@/i18n'
 
 /**
  * 解析标准 JSON，或接近 JS 对象字面量的内容（允许 key 不带引号）。
@@ -17,7 +18,9 @@ export function parseJsonish(input: string): unknown {
       JSON.stringify(value)
       return value
     } catch {
-      throw jsonError instanceof Error ? jsonError : new Error('JSON 解析失败')
+      throw jsonError instanceof Error
+        ? jsonError
+        : new Error(i18n.global.t('errors.jsonParseFailed'))
     }
   }
 }
@@ -35,14 +38,15 @@ export function tryParseJson(
 ): { ok: true; value: unknown } | { ok: false; message: string } {
   const trimmed = input.trim()
   if (!trimmed) {
-    return { ok: false, message: '请输入 JSON 内容' }
+    return { ok: false, message: i18n.global.t('errors.jsonInputRequired') }
   }
   try {
     return { ok: true, value: parseJsonish(trimmed) }
   } catch (error) {
     return {
       ok: false,
-      message: error instanceof Error ? error.message : 'JSON 解析失败',
+      message:
+        error instanceof Error ? error.message : i18n.global.t('errors.jsonParseFailed'),
     }
   }
 }

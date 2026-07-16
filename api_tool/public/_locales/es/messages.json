@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "DevKit",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Kit de herramientas de desarrollador en panel lateral: depuración API, JSON, códecs y más",
+    "description": "Extension description"
+  },
+  "extActionTitle": {
+    "message": "Abrir DevKit",
+    "description": "Browser action tooltip"
+  }
+}

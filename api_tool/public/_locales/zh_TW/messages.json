@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "DevKit",
+    "description": "擴充功能名稱"
+  },
+  "extDescription": {
+    "message": "瀏覽器側邊欄開發者工具箱：API 偵錯、JSON、編解碼等",
+    "description": "擴充功能描述"
+  },
+  "extActionTitle": {
+    "message": "開啟 DevKit",
+    "description": "工具列按鈕提示"
+  }
+}

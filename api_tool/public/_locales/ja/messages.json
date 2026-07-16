@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "DevKit",
+    "description": "拡張機能名"
+  },
+  "extDescription": {
+    "message": "サイドパネルの開発者ツール：API デバッグ、JSON、コーデックなど",
+    "description": "拡張機能の説明"
+  },
+  "extActionTitle": {
+    "message": "DevKit を開く",
+    "description": "ツールバーのツールチップ"
+  }
+}
